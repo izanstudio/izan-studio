@@ -553,10 +553,12 @@
       will-change: transform, opacity;
     }
 
-    /* Mentre hi ha un popup obert, les estrelles fugaces de darrere s'aturen */
-    body:has(.popup-overlay.is-open) .shooting-star,
-    body:has(.popup-overlay.is-open) .shooting-star::before {
-      animation-play-state: paused;
+    /* Mòbil: mentre hi ha un popup obert, les estrelles fugaces de darrere s'aturen */
+    @media (max-width: 760px) {
+      body:has(.popup-overlay.is-open) .shooting-star,
+      body:has(.popup-overlay.is-open) .shooting-star::before {
+        animation-play-state: paused;
+      }
     }
 
     /* Mòbil: efectes més lleugers (la cua no canvia el desenfocament a cada fotograma) */
@@ -1262,7 +1264,9 @@
 
     function flashStar(star) {
       // Si hi ha un popup obert o la web per avorrits, no cal que les estrelles treballin
-      const popupOpen = document.querySelector(".popup-overlay")?.classList.contains("is-open");
+      // Només al mòbil: amb un popup obert, les estrelles deixen d'aparèixer
+      const popupOpen = window.matchMedia("(max-width: 760px)").matches
+        && document.querySelector(".popup-overlay")?.classList.contains("is-open");
 
       if (popupOpen || document.body.classList.contains("is-boring") || document.hidden) {
         setTimeout(() => flashStar(star), 1500);
