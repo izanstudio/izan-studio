@@ -69,6 +69,12 @@
   }
   </script>
   <style>
+    /* Escala de textos: 1 al portàtil i al mòbil; en pantalles grans (iMac, monitors)
+       creix amb la pantalla perquè tot mantingui la proporció. La calcula el JavaScript. */
+    :root {
+      --ui-scale: 1;
+    }
+
     @font-face {
       font-family: Coolvetica;
       src: url("fonts/Coolvetica-Light.otf") format("opentype");
@@ -151,7 +157,7 @@
       color: #fff;
       cursor: pointer;
       font: inherit;
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       font-weight: 400;
       padding: 0;
       transition: color 180ms ease;
@@ -207,7 +213,7 @@
       color: inherit;
       cursor: pointer;
       font: inherit;
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       transition: color 180ms ease;
     }
 
@@ -311,7 +317,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 8px 0 0;
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       font-weight: 400;
     }
 
@@ -356,8 +362,8 @@
       position: fixed;
       top: 24px;
       left: 50%;
-      width: 150px;
-      height: 50px;
+      width: calc(150px * var(--ui-scale));
+      height: calc(50px * var(--ui-scale));
       background-image: url("logo.png");
       background-position: center;
       background-repeat: no-repeat;
@@ -368,7 +374,7 @@
 
     a {
       color: #fff;
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       font-weight: 400;
       text-decoration: none;
       transition: color 180ms ease;
@@ -696,7 +702,7 @@
         right: 18px;
         z-index: 2;
         color: inherit;
-        font-size: 12px;
+        font-size: calc(12px * var(--ui-scale));
         font-weight: 400;
         pointer-events: none;
       }
@@ -705,7 +711,7 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
-      padding: 18px;
+      padding: calc(18px * var(--ui-scale));
       overflow: hidden;
       background: inherit;
     }
@@ -759,7 +765,7 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 400;
     }
 
@@ -769,7 +775,7 @@
       gap: 6px;
       margin: 6px 0 4px;
       color: #3b00db;
-      font-size: 12px;
+      font-size: calc(12px * var(--ui-scale));
     }
 
     .popup-award svg {
@@ -780,13 +786,13 @@
 
     .popup h2 {
       margin: 0 0 10px;
-      font-size: 28px;
+      font-size: calc(28px * var(--ui-scale));
       font-weight: 400;
     }
 
       .popup p {
         margin: 0;
-        font-size: 14px;
+        font-size: calc(14px * var(--ui-scale));
         line-height: 1.45;
         font-weight: 400;
       }
@@ -802,7 +808,7 @@
         gap: 18px;
         margin-top: auto;
         padding-top: 28px;
-        font-size: 14px;
+        font-size: calc(14px * var(--ui-scale));
         font-weight: 400;
       }
 
@@ -828,7 +834,7 @@
         color: inherit;
         cursor: pointer;
         font: inherit;
-        font-size: 14px;
+        font-size: calc(14px * var(--ui-scale));
         line-height: 1;
         padding: 0;
         transition: color 180ms ease;
@@ -875,7 +881,7 @@
         align-items: center;
         background: #fff;
         color: #000;
-        font-size: 12px;
+        font-size: calc(12px * var(--ui-scale));
         transition: background-color 180ms ease;
       }
 
@@ -912,7 +918,7 @@
         overflow: hidden;
         opacity: 0;
         background: inherit;
-        font-size: 18px;
+        font-size: calc(18px * var(--ui-scale));
         line-height: 1;
         text-align: left;
         transition: width 180ms ease, opacity 180ms ease, color 180ms ease;
@@ -1067,7 +1073,7 @@
       }
 
       .popup h2 {
-        font-size: 22px;
+        font-size: calc(22px * var(--ui-scale));
       }
 
       /* Web per avorrits: una sola columna */
@@ -1123,7 +1129,7 @@
       padding: 12px;
       border: 1px solid currentColor;
       color: inherit;
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       text-decoration: none;
       transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
@@ -1167,7 +1173,7 @@
       }
 
       .saved-project-tab {
-        font-size: 11px;
+        font-size: calc(11px * var(--ui-scale));
       }
 
       /* Mòbil: pestanyes compactes amb un número (projectes) o una icona (about me / contacte) */
@@ -1189,7 +1195,7 @@
         max-width: none;
         height: 28px;
         padding: 0;
-        font-size: 12px;
+        font-size: calc(12px * var(--ui-scale));
         text-align: center;
       }
 
@@ -1216,7 +1222,7 @@
       }
 
       .saved-project-remove {
-        font-size: 15px;
+        font-size: calc(15px * var(--ui-scale));
       }
     }
 
@@ -1241,6 +1247,18 @@
 </head>
 
 <body>
+  <script>
+    (function () {
+      function updateUiScale() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const scale = width > 760 ? Math.min(1.75, Math.max(1, Math.min(width / 1536, height / 864))) : 1;
+        document.documentElement.style.setProperty("--ui-scale", scale.toFixed(3));
+      }
+      updateUiScale();
+      window.addEventListener("resize", updateUiScale);
+    })();
+  </script>
   <button class="background-toggle" type="button" aria-label="Canviar fons" aria-pressed="false"></button>
   <div class="logo" role="img" aria-label="izan'studio"></div>
   <nav aria-label="Idiomes">
