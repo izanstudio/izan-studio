@@ -642,8 +642,10 @@
         position: relative;
         display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
-      width: min(920px, calc(100vw - 48px));
-      height: min(560px, calc(100vh - 96px));
+      /* Proporcional a la pantalla: en un portàtil fa 920 × 560 com sempre,
+         en pantalles més grans (Mac, monitors) creix amb la finestra */
+      width: min(max(920px, 60vw), calc(100vw - 48px));
+      height: min(max(560px, 65vh), calc(100vh - 96px));
       background: #000;
       color: #fff;
       font-family: Coolvetica, Arial, sans-serif;
@@ -720,6 +722,25 @@
       scrollbar-width: none;
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
       mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
+    }
+
+    .popup-images,
+    .boring-portfolio {
+      cursor: grab;
+    }
+
+    body.is-drag-scrolling,
+    body.is-drag-scrolling * {
+      cursor: grabbing !important;
+      user-select: none;
+    }
+
+    .popup-images img,
+    .popup-images video,
+    .boring-project img,
+    .boring-project video {
+      -webkit-user-drag: none;
+      user-select: none;
     }
 
     .popup-body::-webkit-scrollbar {
@@ -1115,7 +1136,7 @@
 
     /* Popup de contacte (sense imatges): més petit i amb l'alçada justa del contingut */
     .popup.popup--text-only:not(.popup--message) {
-      width: min(640px, calc(100vw - 72px));
+      width: min(max(640px, 42vw), calc(100vw - 72px));
       height: auto;
       min-height: 0;
       grid-template-rows: auto;
@@ -1221,13 +1242,13 @@
 
 <body>
   <button class="background-toggle" type="button" aria-label="Canviar fons" aria-pressed="false"></button>
-  <div class="logo" aria-label="izan'studio"></div>
+  <div class="logo" role="img" aria-label="izan'studio"></div>
   <nav aria-label="Idiomes">
     <a href="?lang=ca" lang="ca">cat</a>
     <a class="active" href="./" lang="es">esp</a>
     <a href="?lang=en" lang="en">eng</a>
   </nav>
-  <div class="site-modes" aria-label="Modes de la web">
+  <div class="site-modes" role="group" aria-label="Modes de la web">
     <button class="site-mode" type="button" data-mode="boring">web per avorrits</button>
     <button class="site-mode is-active" type="button" data-mode="fun">web per divertits</button>
   </div>
@@ -1235,15 +1256,47 @@
   <section class="seo-text" id="seo-text">
     <h1>izan'studio · Izan, diseñador gráfico en Vic (Barcelona)</h1>
     <p>Holaaaaa, bienvenidos a mi portfolio. Intenta atrapar una estrella fugaz. Branding, dirección creativa y diseño editorial.</p>
-    <div class="seo-text-content"></div>
+    <div class="seo-text-content">
+      <h2>Proyectos</h2>
+      <article>
+      <h3><a href="/?p=fatta">FATTA</a></h3>
+      <p>branding, creative direction · 2026</p>
+      <p>FATTA es un restaurante de pasta italiana centrado en la comida para llevar. Desarrollé todo el branding inspirándome en las raíces del Imperio romano en Italia, con sus característicos mosaicos y un color violeta que recuerda al vino. Creé un sistema de pictogramas para cada tipo de pasta y cada salsa, y también planteé una app desde la que hacer los pedidos.</p>
+      </article>
+      <article>
+      <h3><a href="/?p=nou-nits">Nou Nits</a></h3>
+      <p>editorial, creative direction · 2026 · x2 nominaciones Veredictas Honor Cum Laude</p>
+      <p>Nou Nits es mi trabajo de fin de grado. Se basa en una recopilación de entrevistas que abordan la relación entre la música, las emociones y, en este caso, el Erasmus. Desarrollé un sistema para traducir texto a notación musical y planteé el proyecto en formato editorial: contiene un prólogo, una introducción, nueve entrevistas y un epílogo, con un total de 176 páginas.</p><p>Fue finalista en los premios Veredictas Honor Cum Laude en dos categorías distintas: naming y proyecto editorial.</p>
+      </article>
+      <article>
+      <h3><a href="/?p=malifeta">Malifeta</a></h3>
+      <p>branding, creative direction · 2026</p>
+      <p>Malifeta es una marca de limoncello y ratafía caseros para la que diseñé el branding. El naming juega con el doble sentido de la palabra malifeta en catalán: puede referirse tanto a algo mal hecho como a una travesura o una pequeña broma. Por eso el logotipo incluye un juglar. En el branding busqué una estética moderna, con colores llamativos y composiciones vistosas, pero sin perder la identidad y la idea de producto casero. Para conseguirlo, utilicé tipografías con serifa y detalles que evocan épocas pasadas.</p>
+      </article>
+      <article>
+      <h3><a href="/?p=le-dolomiti">Le dolomiti</a></h3>
+      <p>editorial · 2025</p>
+      <p>Después de un viaje a los Dolomitas con mis amigos, quise tener un recuerdo, así que diseñé una revista fotográfica que recoge los cuatro días de viaje a través de imágenes y algunas anécdotas escritas. Busqué una estética moderna y limpia, que evocara la nieve y el frío de los Dolomitas.</p>
+      </article>
+      <article>
+      <h3><a href="/?p=sant-hilari">Sant Hilari Sant Hilari *** qui no ho respecti</a></h3>
+      <p>campaign · 2025</p>
+      <p>Sant Hilari, Sant Hilari nació como un proyecto para concienciar sobre el turismo rural y promoverlo desde un punto de vista respetuoso con el medio ambiente. Me centré en el municipio de Sant Hilari Sacalm y aproveché un dicho popular catalán, «Sant Hilari, f*** de p*** qui no s’ho acabi» (una fórmula de brindis para animar a todos a terminarse la copa, un hidalgo de toda la vida), como idea de la campaña.</p><p>Hice el proyecto junto a un compañero, Jordi, que se encargó de las ilustraciones.</p>
+      </article>
+      <article>
+      <h3><a href="/?p=egipto">Egipto</a></h3>
+      <p>editorial · 2025</p>
+      <p>Durante un viaje a Egipto con mis amigos, decidí que, a partir de ese momento, siempre haría un recuerdo de cada viaje. En este caso, hice un fanzine de ocho páginas con un estilo muy grunge y texturizado, pero, sobre todo, respetando los colores de la bandera: el rojo, el negro y el amarillo. También fue la primera vez que trabajé con tipografías árabes.</p>
+      </article><h2>about me</h2><p>Holaaa, soy Izan.</p><p>Diseñador gráfico en Vic, Barcelona, centrado en dirección creativa y branding. Me gradué en 2026 y las prácticas me confirmaron lo que ya sospechaba: me encanta crear, y aún más cuando sirve para hacer realidad las ideas de otra persona.</p><p>Trato cada proyecto con una mirada profesional y le doy el valor y el esfuerzo que merece. Y, aunque el mundo es cada vez más digital, tengo una debilidad: el diseño editorial.</p><p>Antes de diseñar nada, necesito una buena reunión (o un café) para entender el proyecto y entenderte a ti. Así no disparamos al aire: le damos a la estrella fugaz.</p><h2>contacto</h2><p>Si te ha gustado o tienes algún proyecto en mente, podemos quedar para tomar un café y lo hablamos con calma.</p>
+    </div>
   </section>
   <div class="message-image" aria-hidden="true"></div>
   <div class="shooting-star" aria-hidden="true"></div>
     <div class="popup-overlay" aria-hidden="true">
       <div class="popup" role="dialog" aria-modal="true"></div>
     </div>
-    <div class="saved-projects" aria-label="Projectes guardats"></div>
-    <div class="saved-projects saved-info" aria-label="About me"></div>
+    <div class="saved-projects" role="group" aria-label="Projectes guardats"></div>
+    <div class="saved-projects saved-info" role="group" aria-label="About me"></div>
     <script src="projects.js"></script>
     <script src="info.js"></script>
   <script>
@@ -1514,6 +1567,12 @@
       }
 
       function updateVideo(video, canPlay) {
+        // Els vídeos de la web per avorrits no es descarreguen fins que es veuen
+        if (video.isOnScreen && canPlay() && video.dataset.src && !video.getAttribute("src")) {
+          video.src = video.dataset.src;
+          video.preload = "metadata";
+        }
+
         if (video.isOnScreen && canPlay()) {
           video.play().catch(() => {});
         } else {
@@ -1974,7 +2033,7 @@
               const isVideo = /\.(mp4|webm|mov)$/i.test(file || "");
               const media = file
                 ? isVideo
-                  ? `<video src="${file}" muted loop playsinline preload="metadata"></video>`
+                  ? `<video data-src="${file}" muted loop playsinline preload="none"></video>`
                   : `<img src="${file}" alt="${getMediaAlt(project, firstMedia, 1)}">`
                 : "";
 
@@ -2134,6 +2193,48 @@
         }
       });
 
+      // Scroll suau amb la roda del ratolí: en lloc de saltar de cop a cada clic de la roda,
+      // el contingut llisca fins al punt de destí. El trackpad continua anant directe.
+      function smoothWheelScroll(element, event) {
+        const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? element.clientHeight : 1;
+        const delta = event.deltaY * unit;
+        const maxScroll = element.scrollHeight - element.clientHeight;
+
+        if (event.deltaMode === 0 && Math.abs(delta) < 40) {
+          cancelAnimationFrame(element.smoothFrame);
+          element.smoothFrame = null;
+          element.scrollTop += delta;
+          element.smoothTarget = element.scrollTop;
+          return;
+        }
+
+        const start = element.smoothFrame ? element.smoothTarget : element.scrollTop;
+        element.smoothTarget = Math.max(0, Math.min(maxScroll, start + delta));
+
+        if (element.smoothFrame) {
+          return;
+        }
+
+        // La posició es porta amb decimals perquè el moviment acabi suau i arribi just al final
+        let position = element.scrollTop;
+
+        const step = () => {
+          const distance = element.smoothTarget - position;
+
+          if (Math.abs(distance) < 0.5) {
+            element.scrollTop = element.smoothTarget;
+            element.smoothFrame = null;
+            return;
+          }
+
+          position += distance * 0.16;
+          element.scrollTop = position;
+          element.smoothFrame = requestAnimationFrame(step);
+        };
+
+        element.smoothFrame = requestAnimationFrame(step);
+      }
+
       popupOverlay.addEventListener("wheel", (event) => {
         if (!popupOverlay.classList.contains("is-open")) {
           return;
@@ -2143,16 +2244,124 @@
         const popupContent = event.target.closest(".popup-body");
 
         // Si el ratolí és sobre un text llarg, la roda mou el text
-        if (popupContent && popupContent.scrollHeight > popupContent.clientHeight) {
-          return;
-        }
+        const target = popupContent && popupContent.scrollHeight > popupContent.clientHeight
+          ? popupContent
+          : popupImages;
 
-        if (!popupImages) {
+        if (!target) {
           return;
         }
 
         event.preventDefault();
-        popupImages.scrollTop += event.deltaY;
+        smoothWheelScroll(target, event);
+      }, { passive: false });
+
+      // Arrossegar amb el ratolí per fer scroll, com amb el dit al mòbil (amb inèrcia en deixar anar)
+      function enableDragScroll(container, getTarget) {
+        let drag = null;
+
+        // Que les fotos no s'arrosseguin com a imatge en lloc de fer scroll
+        container.addEventListener("dragstart", (event) => event.preventDefault());
+
+        container.addEventListener("pointerdown", (event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0) {
+            return;
+          }
+
+          const target = getTarget(event);
+
+          if (!target || target.scrollHeight <= target.clientHeight || event.target.closest("button:not(.boring-project), a, input")) {
+            return;
+          }
+
+          cancelAnimationFrame(target.smoothFrame);
+          target.smoothFrame = null;
+          drag = { target, startY: event.clientY, lastY: event.clientY, lastTime: performance.now(), velocity: 0, moved: false };
+        });
+
+        window.addEventListener("pointermove", (event) => {
+          if (!drag) {
+            return;
+          }
+
+          const dy = event.clientY - drag.lastY;
+
+          if (!drag.moved && Math.abs(event.clientY - drag.startY) < 5) {
+            return;
+          }
+
+          if (!drag.moved) {
+            drag.moved = true;
+            document.body.classList.add("is-drag-scrolling");
+          }
+
+          const now = performance.now();
+          drag.target.scrollTop -= dy;
+          drag.velocity = -dy / Math.max(1, now - drag.lastTime);
+          drag.lastY = event.clientY;
+          drag.lastTime = now;
+        });
+
+        window.addEventListener("pointerup", () => {
+          if (!drag) {
+            return;
+          }
+
+          const { target, moved } = drag;
+          let velocity = drag.velocity * 16;
+          drag = null;
+          document.body.classList.remove("is-drag-scrolling");
+
+          if (!moved) {
+            return;
+          }
+
+          // Evita que deixar anar el ratolí compti com un clic (per exemple, obrir un projecte)
+          const blockClick = (clickEvent) => {
+            clickEvent.stopPropagation();
+            clickEvent.preventDefault();
+          };
+          window.addEventListener("click", blockClick, true);
+          setTimeout(() => window.removeEventListener("click", blockClick, true), 60);
+
+          const glide = () => {
+            if (Math.abs(velocity) < 0.3) {
+              target.smoothFrame = null;
+              return;
+            }
+
+            target.scrollTop += velocity;
+            velocity *= 0.94;
+            target.smoothFrame = requestAnimationFrame(glide);
+          };
+
+          target.smoothFrame = requestAnimationFrame(glide);
+        });
+      }
+
+      enableDragScroll(popupOverlay, (event) => {
+        if (!popupOverlay.classList.contains("is-open")) {
+          return null;
+        }
+
+        const body = event.target.closest(".popup-body");
+
+        if (body && body.scrollHeight > body.clientHeight) {
+          return body;
+        }
+
+        return event.target.closest(".popup-images");
+      });
+
+      enableDragScroll(boringPortfolio, () => boringPortfolio);
+
+      boringPortfolio.addEventListener("wheel", (event) => {
+        if (event.ctrlKey || boringPortfolio.scrollHeight <= boringPortfolio.clientHeight) {
+          return;
+        }
+
+        event.preventDefault();
+        smoothWheelScroll(boringPortfolio, event);
       }, { passive: false });
 
       const backgroundToggle = document.querySelector(".background-toggle");
@@ -2398,6 +2607,25 @@
       const section = document.getElementById("seo-text");
       section.querySelector("h1").textContent = seo.h1;
       section.querySelector("p").textContent = seo.intro;
+
+      // Pàgina d'un projecte (?p=...): només el text d'aquest projecte i enllaços als altres,
+      // perquè Google no barregi les descripcions entre pàgines
+      if (pageProject) {
+        const text = pageProject.text?.[lang] || pageProject.text?.ca || {};
+        section.querySelector("h1").textContent = `${text.title} · izan'studio`;
+        const others = (window.projects || []).filter((project) => project !== pageProject).map((project) => {
+          const otherText = project.text?.[lang] || project.text?.ca || {};
+          return `<li><a href="${buildPageUrl(lang, project)}">${seoEscape(otherText.title)}</a></li>`;
+        }).join("");
+        section.querySelector(".seo-text-content").innerHTML = `
+          <article>
+            <p>${seoEscape([text.category, pageProject.year, text.award].filter(Boolean).join(" · "))}</p>
+            ${seoParagraphs(text.description)}
+          </article>
+          <h2>${seo.projects}</h2>
+          <ul>${others}</ul>`;
+        return;
+      }
 
       const projectsMarkup = (window.projects || []).map((project) => {
         const text = project.text?.[lang] || project.text?.ca || {};
